@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREE LEARNING | Class 9-10</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17243b}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd}
+.logo{font-size:24px;font-weight:bold;color:#2563eb}
+nav a{margin:0 8px;color:#17243b;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#dceaff,#f4f7fc)}
+.hero h1{font-size:35px}
+.hero p{color:#526078;font-size:18px}
+button,.card{cursor:pointer}
+.btn{background:#2563eb;color:white;padding:13px 25px;border:0;border-radius:9px;font-size:16px}
+section{padding:35px 6%}
+h2{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;padding:25px;border-radius:15px;border:1px solid #e2e8f0;box-shadow:0 3px 12px #e5eaf3}
+.card h3{color:#2563eb}
+.card:hover{transform:translateY(-3px)}
+.hidden{display:none}
+.item{background:white;padding:17px;margin:10px 0;border-radius:10px;border:1px solid #ddd;cursor:pointer}
+footer{text-align:center;padding:25px;background:#17243b;color:white}
+#back{margin-bottom:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FREE LEARNING</div>
+<nav>
+<a href="#" onclick="home()">Home</a>
+<a href="#classes">Classes</a>
+<a href="#subjects">Subjects</a>
+</nav>
+</header>
+
+<div id="home">
+<div class="hero">
+<h1>শেখার নতুন ঠিকানা!</h1>
+<p>Learn Smart • Learn Free</p>
+<p>Class 9 & 10 Educational Platform</p>
+<button class="btn" onclick="showClasses()">শুরু করো / Get Started</button>
+</div>
+<section id="classes">
+<h2>Choose Your Class / শ্রেণি নির্বাচন</h2>
+<div class="grid">
+<div class="card" onclick="openClass(9)"><h3>Class 9</h3><p>নবম শ্রেণি</p></div>
+<div class="card" onclick="openClass(10)"><h3>Class 10</h3><p>দশম শ্রেণি</p></div>
+</div>
+</section>
+<section id="subjects">
+<h2>Popular Subjects / জনপ্রিয় বিষয়</h2>
+<div class="grid">
+<div class="card"><h3>বাংলা / Bangla</h3></div>
+<div class="card"><h3>English</h3></div>
+<div class="card"><h3>গণিত / Mathematics</h3></div>
+<div class="card"><h3>ICT</h3></div>
+<div class="card"><h3>সাধারণ বিজ্ঞান</h3></div>
+<div class="card"><h3>বাংলাদেশ ও বিশ্বপরিচয়</h3></div>
+<div class="card"><h3>হিসাববিজ্ঞান / Accounting</h3></div>
+<div class="card"><h3>ফিন্যান্স ও ব্যাংকিং</h3></div>
+<div class="card"><h3>ব্যবসায় উদ্যোগ</h3></div>
+</div>
+</section>
+</div>
+
+<div id="details" class="hidden">
+<section>
+<button class="btn" id="back" onclick="home()">← Back</button>
+<h2 id="classTitle"></h2>
+<div id="subjectList"></div>
+</section>
+</div>
+
+<footer>© 2026 FREE LEARNING | Education for Everyone</footer>
+
+<script>
+const subjects=[
+"বাংলা / Bangla","English","গণিত / Mathematics",
+"ICT","সাধারণ বিজ্ঞান / General Science",
+"বাংলাদেশ ও বিশ্বপরিচয় / BGS",
+"হিসাববিজ্ঞান / Accounting",
+"ফিন্যান্স ও ব্যাংকিং / Finance",
+"ব্যবসায় উদ্যোগ / Business Entrepreneurship"
+];
+function showClasses(){
+document.getElementById('classes').scrollIntoView({behavior:'smooth'});
+}
+function openClass(n){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('details').classList.remove('hidden');
+document.getElementById('classTitle').innerText='Class '+n+' / শ্রেণি '+(n===9?'নবম':'দশম');
+document.getElementById('subjectList').innerHTML=subjects.map(s=>'<div class="item" onclick="openSubject(this)">'+s+'</div>').join('');
+window.scrollTo(0,0);
+}
+function openSubject(el){
+document.getElementById('subjectList').innerHTML='<h3>'+el.innerText+'</h3><div class="item">Chapter 1 / প্রথম অধ্যায়</div><div class="item">Chapter 2 / দ্বিতীয় অধ্যায়</div><div class="item">MCQ Practice / অনুশীলন</div><p>শিক্ষাসামগ্রী শীঘ্রই যুক্ত করা হবে।</p>';
+}
+function home(){
+document.getElementById('details').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
